@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('content');
             $table->string('image')->nullable(); // path gambar
             $table->string('excerpt')->nullable(); // ringkasan
+            $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->timestamps();
         });
     }

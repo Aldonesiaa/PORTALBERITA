@@ -6,21 +6,34 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-class news extends Model
+class News extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'slug', 'content', 'image', 'excerpt'];
+    protected $fillable = [
+        'title',
+        'slug',
+        'content',
+        'excerpt',
+        'image',
+        'category_id'
+    ];
 
-    // Mutator untuk membuat slug otomatis dari title (opsional)
     protected static function boot()
     {
         parent::boot();
+
         static::creating(function ($news) {
             $news->slug = Str::slug($news->title);
         });
+
         static::updating(function ($news) {
             $news->slug = Str::slug($news->title);
         });
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
 }
